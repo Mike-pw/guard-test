@@ -1,5 +1,6 @@
 {
   "name": "Crumb & Co",
+  "url": "https://crumbandco.example",
   "setup": false,
   "footer": "123 Sample Street, Toronto, Ontario",
   "nav": [
