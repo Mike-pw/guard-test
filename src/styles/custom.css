@@ -3,31 +3,67 @@
  * nowhere else. It loads after Carapace's stylesheet, which draws the page and every block.
  * Every colour and size Carapace uses is a name like the ones below. The full list, with what
  * each one changes, is at the top of node_modules/@carapace-cms/astro/styles/carapace.css.
+ *
+ * Crumb & Co: a warm look. Cream page, dark brown text, one accent (a baked terracotta).
+ * Every text colour below has at least 4.5:1 contrast against the background it sits on,
+ * in light and in dark.
  */
 
-/* Manrope, for headings and the site's name. One file kept in the repo (SIL Open Font License, see src/assets/fonts/). */
+/* Fraunces, a soft serif, for headings and the site's name. One file kept in the repo (SIL Open Font License, see src/assets/fonts/). */
 @font-face {
-  font-family: 'Manrope';
+  font-family: 'Fraunces';
   font-style: normal;
-  font-weight: 200 800;
+  font-weight: 100 900;
   font-display: swap;
-  src: url('../assets/fonts/manrope-latin-wght-normal.woff2') format('woff2');
+  src: url('../assets/fonts/fraunces-latin-wght-normal.woff2') format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
     U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 :root {
-  --accent: #ff7a59; /* a form's button, the ring round whatever has the keyboard's focus, and the edge of a quote */
-  --on-accent: #0d1b2a; /* the words on that button. They need 4.5:1 against --accent */
-  --accent-ink: #c2410c; /* links. They need 4.5:1 against the page */
-  --font-heading: 'Manrope', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; /* headings and the site's name */
+  --paper: #fbf5ea; /* cream page */
+  --paper-2: #f3e8d4; /* quiet boxes and bands */
+  --line: #e6d7bf;
+  --line-strong: #cdb796;
+  --text: #3b2a1e; /* dark brown body text, 12.6:1 on the page */
+  --muted: #6b5544; /* small print, 6.4:1 */
+  --ink: #2e1f15; /* headings and the site's name */
+  --band: #3b2a1e; /* the footer and other dark bands */
+  --on-ink: #fbf5ea;
+  --on-ink-soft: #f0d9b0;
+  --on-ink-muted: #e3d3bd;
+  --on-ink-faint: #c9b49a;
+  --accent: #a8432a; /* the one accent: buttons and the focus ring. White words on it are 6.0:1 */
+  --on-accent: #ffffff;
+  --accent-ink: #9a3b22; /* links, 6.4:1 on the page */
+  --accent-soft: #f6e3d6;
+  --note: #9a3b22;
+  --note-soft: #f6e3d6;
+  --note-line: #e9c4ac;
+  --font-heading: 'Fraunces', ui-serif, Georgia, 'Times New Roman', serif; /* headings and the site's name */
 }
 
-/* The same three colours for a visitor whose device is set to dark. Change a colour above, and change it here too. */
+/* The same colours for a visitor whose device is set to dark: a deep brown page with cream text. */
 @media (prefers-color-scheme: dark) {
   :root {
-    --accent: #ff7a59;
-    --on-accent: #0d1b2a;
-    --accent-ink: #ff9d85;
+    --paper: #1e1611;
+    --paper-2: #2b2019;
+    --line: #3d2f25;
+    --line-strong: #6b5544;
+    --text: #f1e6d4; /* 14.4:1 on the page */
+    --muted: #cdb9a1;
+    --ink: #fbf5ea;
+    --band: #2b2019;
+    --on-ink: #fbf5ea;
+    --on-ink-soft: #f0d9b0;
+    --on-ink-muted: #e3d3bd;
+    --on-ink-faint: #c9b49a;
+    --accent: #e8946b; /* dark-brown words on it are 7.5:1 */
+    --on-accent: #1e1611;
+    --accent-ink: #f0a983; /* links, 9.1:1 on the page */
+    --accent-soft: #3a2519;
+    --note: #f0a983;
+    --note-soft: #3a2519;
+    --note-line: #6b3f2a;
   }
 }
