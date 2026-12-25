@@ -1,5 +1,11 @@
 {
-  "name": "My new site",
-  "setup": true,
-  "nav": [{ "label": "Home", "href": "/" }]
+  "name": "Crumb & Co",
+  "setup": false,
+  "nav": [
+    { "label": "Home", "href": "/" },
+    { "label": "Menu", "href": "/menu/" },
+    { "label": "About", "href": "/about/" },
+    { "label": "Blog", "href": "/blog/" },
+    { "label": "Contact", "href": "/contact/" }
+  ]
 }
