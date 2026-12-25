@@ -1,6 +1,7 @@
 {
   "name": "Crumb & Co",
   "setup": false,
+  "footer": "123 Sample Street, Toronto, Ontario",
   "nav": [
     { "label": "Home", "href": "/" },
     { "label": "Menu", "href": "/menu/" },
