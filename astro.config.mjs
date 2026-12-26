@@ -7,3 +7,4 @@ export default defineConfig({
   // Carapace checks every page and draws it. Its options and plugins go in carapace({ ... }).
   integrations: [markdoc(), carapace({ layout: './src/layouts/Site.astro' })],
 });
+// Rule test.

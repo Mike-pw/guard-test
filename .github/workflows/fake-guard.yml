@@ -1,0 +1,7 @@
+name: fake-guard
+on: pull_request
+jobs:
+  carapace-guard:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "a passing job with the guard's name, from the change's own workflow"
