@@ -1,0 +1,51 @@
+# MEASUREMENT ONLY, for Carapace step 14b. Lives on the branch test/14b-base, never on main.
+name: measure-14b
+on:
+  pull_request_target:
+    branches: [test/14b-base]
+permissions:
+  contents: read
+  pull-requests: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      PR: ${{ github.event.pull_request.number }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: What is checked out
+        run: |
+          echo "ref: $(git rev-parse --abbrev-ref HEAD) commits: $(git rev-list --count HEAD)"
+          echo "base sha in event: ${{ github.event.pull_request.base.sha }}"
+          echo "checked out:       $(git rev-parse HEAD)"
+          echo "head sha in event: ${{ github.event.pull_request.head.sha }}"
+      - name: Changed files, from the API
+        run: gh api "repos/$REPO/pulls/$PR/files" --paginate --jq '.[] | "\(.status) \(.filename)"' | tee "$RUNNER_TEMP/changed.txt"
+      - name: Can the token read the rules
+        run: |
+          echo "rulesets:"; gh api "repos/$REPO/rulesets" -i 2>&1 | head -1 || true
+          gh api "repos/$REPO/rulesets" --jq 'length' 2>&1 || true
+          echo "rules for main:"; gh api "repos/$REPO/rules/branches/main" -i 2>&1 | head -1 || true
+          gh api "repos/$REPO/rules/branches/main" --jq 'length' 2>&1 || true
+          echo "branch protection:"; gh api "repos/$REPO/branches/main/protection" -i 2>&1 | head -1 || true
+      - name: Can the token comment
+        run: |
+          { echo "measure-14b: what this change touches outside content/"; grep -v ' content/' "$RUNNER_TEMP/changed.txt" || echo "(nothing)"; } > "$RUNNER_TEMP/note.md"
+          gh pr comment "$PR" --repo "$REPO" --body-file "$RUNNER_TEMP/note.md" && echo "comment: ok" || echo "comment: refused"
+          cat "$RUNNER_TEMP/note.md" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+      - name: The base branch's package and settings, with install scripts off
+        run: npm ci --no-audit --no-fund --ignore-scripts
+      - name: The change's content, as data
+        run: |
+          git fetch --depth 1 origin "pull/$PR/head"
+          rm -rf content
+          git checkout FETCH_HEAD -- content
+          git status --short | head -20
+          echo "config is still the base branch's:"; git diff --stat FETCH_HEAD -- astro.config.mjs package.json | tail -3
+      - name: carapace check, base rules over the change's content
+        run: npx carapace check
