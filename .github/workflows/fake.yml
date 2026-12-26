@@ -1,0 +1,8 @@
+# The change's own workflow, with a job of the same name as the real one.
+name: fake
+on: pull_request
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "passing, from the change's own workflow"
