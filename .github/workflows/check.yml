@@ -1,0 +1,34 @@
+# MEASUREMENT ONLY, for Carapace step 14b. Not to merge.
+name: check
+on: pull_request
+permissions:
+  contents: read
+  pull-requests: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      PR: ${{ github.event.pull_request.number }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: What is checked out
+        run: |
+          echo "commits: $(git rev-list --count HEAD)  HEAD: $(git rev-parse HEAD)"
+          echo "event head: ${{ github.event.pull_request.head.sha }}  base: ${{ github.event.pull_request.base.sha }}  GITHUB_SHA: $GITHUB_SHA"
+          git log -1 --format='%s'
+          echo "diff against the first parent, with one commit fetched:"; git diff --name-status HEAD^1 HEAD 2>&1 | head -20 || true
+      - name: Changed files, from the API
+        run: gh api "repos/$REPO/pulls/$PR/files" --paginate --jq '.[] | "\(.status) \(.filename)"'
+      - name: Can the token read the rules
+        run: |
+          for path in rulesets rules/branches/main branches/main/protection; do
+            echo "$path: $(gh api "repos/$REPO/$path" -i 2>&1 | head -1)"
+          done
+          gh api "repos/$REPO/rules/branches/main" 2>&1 | head -c 300 || true
+      - name: Can the token comment, and change its comment
+        run: |
+          gh pr comment "$PR" --repo "$REPO" --body "measure-14b: first" && echo "comment: ok" || echo "comment: refused"
+          gh pr comment "$PR" --repo "$REPO" --edit-last --body "measure-14b: edited" && echo "edit: ok" || echo "edit: refused"
+          echo "measure-14b: summary line" >> "$GITHUB_STEP_SUMMARY"
