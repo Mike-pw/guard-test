@@ -6,7 +6,7 @@
   "engines": { "node": ">=22.23.4" },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "node scripts/measure-build-env.mjs && astro build",
     "check": "carapace check",
     "format": "carapace format",
     "preview": "astro preview",
