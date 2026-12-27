@@ -1,0 +1,35 @@
+name: check
+on: pull_request
+permissions:
+  contents: read
+  pull-requests: write
+jobs:
+  check:
+    name: check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: change
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: main/.node-version
+      - run: npm ci --no-audit --no-fund --ignore-scripts
+        working-directory: main
+      # L0 stand-in for the one command the package would hold (`carapace ci`).
+      - name: What the package's command would do
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          start=$(date +%s)
+          (cd change && npm ci --no-audit --no-fund --ignore-scripts)
+          echo "::notice title=L0 timing::second npm ci took $(( $(date +%s) - start ))s"
+          start=$(date +%s)
+          node main/node_modules/@carapace-cms/astro/bin/carapace.js check --root "$PWD/change"
+          echo "::notice title=L0 timing::check took $(( $(date +%s) - start ))s"
+          echo "::notice title=Carapace statement::No new outside addresses. No keys. 0 new packages."
+          echo "::warning title=Carapace statement::A long line of text to see how much an annotation holds. $(printf 'x%.0s' $(seq 1 300))"
