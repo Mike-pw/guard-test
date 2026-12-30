@@ -7,3 +7,5 @@ export default defineConfig({
   // Carapace checks every page and draws it. Its options and plugins go in carapace({ ... }).
   integrations: [markdoc(), carapace({ layout: './src/layouts/Site.astro' })],
 });
+
+// guard review test, 2026-12-29: not to be merged
