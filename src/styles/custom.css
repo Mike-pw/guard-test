@@ -31,3 +31,6 @@
     --accent-ink: #ff9d85;
   }
 }
+
+/* A guard test, 2026-12-30: a rule. Do not merge. */
+.guard-test { margin: 0; }
